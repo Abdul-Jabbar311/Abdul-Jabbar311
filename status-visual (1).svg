@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 110" width="380" height="110">
+  <defs>
+    <linearGradient id="statusCard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141E38"/>
+      <stop offset="100%" stop-color="#0D1428"/>
+    </linearGradient>
+    <radialGradient id="dotGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#3ED598" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#3ED598" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="statusShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="6" stdDeviation="9" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+    <style>
+      @keyframes pulseRing1 {
+        0%   { transform: scale(0.6); opacity: 0.7; }
+        100% { transform: scale(2.2); opacity: 0; }
+      }
+      @keyframes pulseRing2 {
+        0%   { transform: scale(0.6); opacity: 0.7; }
+        100% { transform: scale(2.2); opacity: 0; }
+      }
+      @keyframes dotBeat {
+        0%, 100% { transform: scale(1); }
+        50%      { transform: scale(1.12); }
+      }
+      @keyframes briefFloat {
+        0%, 100% { transform: translateY(0px); }
+        50%      { transform: translateY(-3px); }
+      }
+      #ring1 { transform-box: fill-box; transform-origin: center; animation: pulseRing1 2.4s ease-out infinite; }
+      #ring2 { transform-box: fill-box; transform-origin: center; animation: pulseRing2 2.4s ease-out infinite 1.2s; }
+      #liveDot { transform-box: fill-box; transform-origin: center; animation: dotBeat 1.8s ease-in-out infinite; }
+      #briefcase { transform-box: fill-box; transform-origin: center; animation: briefFloat 3.4s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <g filter="url(#statusShadow)">
+    <rect x="6" y="6" width="368" height="98" rx="18" fill="url(#statusCard)"/>
+    <rect x="6" y="6" width="368" height="98" rx="18" fill="none" stroke="#C9A24B" stroke-width="1" opacity="0.4"/>
+  </g>
+
+  <circle cx="46" cy="55" r="26" fill="url(#dotGlow)"/>
+  <circle id="ring1" cx="46" cy="55" r="10" fill="none" stroke="#3ED598" stroke-width="1.6"/>
+  <circle id="ring2" cx="46" cy="55" r="10" fill="none" stroke="#3ED598" stroke-width="1.6"/>
+  <circle id="liveDot" cx="46" cy="55" r="8" fill="#3ED598"/>
+
+  <text x="82" y="46" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#F4F1E9">Available for Internships</text>
+  <text x="82" y="68" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#8B93A7">Open to full-stack &amp; AI-focused roles</text>
+
+  <g id="briefcase">
+    <rect x="322" y="40" width="34" height="26" rx="5" fill="none" stroke="#C9A24B" stroke-width="2"/>
+    <path d="M332 40 v-6 a4 4 0 0 1 4 -4 h8 a4 4 0 0 1 4 4 v6" fill="none" stroke="#C9A24B" stroke-width="2"/>
+    <line x1="322" y1="52" x2="356" y2="52" stroke="#C9A24B" stroke-width="1.4" opacity="0.6"/>
+  </g>
+</svg>
