@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 430" width="480" height="430">
+  <defs>
+    <radialGradient id="sGlow" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#C9A24B" stop-opacity="0.22"/>
+      <stop offset="70%" stop-color="#C9A24B" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#C9A24B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sCardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141E38"/>
+      <stop offset="100%" stop-color="#0D1428"/>
+    </linearGradient>
+    <linearGradient id="barGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F6E2A6"/>
+      <stop offset="100%" stop-color="#8A6423"/>
+    </linearGradient>
+    <linearGradient id="barGradAlt" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8FE9FF"/>
+      <stop offset="100%" stop-color="#2A7C93"/>
+    </linearGradient>
+    <linearGradient id="gradFlame" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#FFB74B"/><stop offset="100%" stop-color="#E8622B"/>
+    </linearGradient>
+    <linearGradient id="gradStar" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#F6E2A6"/><stop offset="100%" stop-color="#C9A24B"/>
+    </linearGradient>
+    <clipPath id="sCardClip"><rect x="40" y="56" width="400" height="272" rx="16"/></clipPath>
+    <clipPath id="sTitleClip"><rect x="40" y="56" width="400" height="38" rx="16"/></clipPath>
+
+    <filter id="sCardShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+    <filter id="sChipShadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+
+    <style>
+      @keyframes barGrow0 { 0%,100% { transform: scaleY(0.55); } 50% { transform: scaleY(1); } }
+      @keyframes barGrow1 { 0%,100% { transform: scaleY(0.4);  } 50% { transform: scaleY(0.85); } }
+      @keyframes barGrow2 { 0%,100% { transform: scaleY(0.7);  } 50% { transform: scaleY(1); } }
+      @keyframes barGrow3 { 0%,100% { transform: scaleY(0.3);  } 50% { transform: scaleY(0.75); } }
+      @keyframes barGrow4 { 0%,100% { transform: scaleY(0.6);  } 50% { transform: scaleY(0.95); } }
+      @keyframes dotMove { 0% { offset-distance: 0%; } 100% { offset-distance: 100%; } }
+      @keyframes chipFloat2 {
+        0%, 100% { transform: translateY(0px) rotate(-3deg); }
+        50%      { transform: translateY(-7px) rotate(3deg); }
+      }
+      @keyframes ringPulse {
+        0%, 100% { opacity: 0.35; transform: scale(1); }
+        50%      { opacity: 0.85; transform: scale(1.06); }
+      }
+      .bar0 { transform-box: fill-box; transform-origin: bottom; animation: barGrow0 3.2s ease-in-out infinite; }
+      .bar1 { transform-box: fill-box; transform-origin: bottom; animation: barGrow1 3.2s ease-in-out infinite; animation-delay: .3s; }
+      .bar2 { transform-box: fill-box; transform-origin: bottom; animation: barGrow2 3.2s ease-in-out infinite; animation-delay: .6s; }
+      .bar3 { transform-box: fill-box; transform-origin: bottom; animation: barGrow3 3.2s ease-in-out infinite; animation-delay: .9s; }
+      .bar4 { transform-box: fill-box; transform-origin: bottom; animation: barGrow4 3.2s ease-in-out infinite; animation-delay: 1.2s; }
+      #trendDot { offset-path: path("M60,150 C130,110 180,170 240,120 C300,80 340,130 400,90"); animation: dotMove 3.6s linear infinite; }
+      .schip { transform-box: fill-box; transform-origin: center; animation: chipFloat2 5.5s ease-in-out infinite; }
+      .schip:nth-of-type(2){ animation-delay: 1.4s; }
+      #pulseRing { transform-box: fill-box; transform-origin: center; animation: ringPulse 2.6s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <ellipse cx="240" cy="200" rx="230" ry="190" fill="url(#sGlow)"/>
+
+  <g filter="url(#sCardShadow)">
+    <rect x="40" y="56" width="400" height="272" rx="16" fill="url(#sCardGrad)"/>
+    <rect x="40" y="56" width="400" height="272" rx="16" fill="none" stroke="#C9A24B" stroke-width="1.2" opacity="0.5"/>
+  </g>
+
+  <g clip-path="url(#sTitleClip)">
+    <rect x="40" y="56" width="400" height="38" fill="#0A0F1F"/>
+  </g>
+  <circle cx="62" cy="75" r="6" fill="#FF6156"/>
+  <circle cx="82" cy="75" r="6" fill="#FFBD2E"/>
+  <circle cx="102" cy="75" r="6" fill="#27C93F"/>
+  <text x="240" y="80" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="13" fill="#8B93A7">activity.stats</text>
+
+  <g clip-path="url(#sCardClip)">
+    <!-- trend line -->
+    <path d="M60,150 C130,110 180,170 240,120 C300,80 340,130 400,90" fill="none" stroke="#C9A24B" stroke-width="2" stroke-dasharray="4 6" opacity="0.6"/>
+    <circle id="trendDot" r="5" fill="#F6E2A6"/>
+
+    <!-- bar chart -->
+    <g>
+      <rect class="bar0" x="70"  y="230" width="30" height="70" rx="4" fill="url(#barGrad)"/>
+      <rect class="bar1" x="120" y="230" width="30" height="70" rx="4" fill="url(#barGradAlt)"/>
+      <rect class="bar2" x="170" y="230" width="30" height="70" rx="4" fill="url(#barGrad)"/>
+      <rect class="bar3" x="220" y="230" width="30" height="70" rx="4" fill="url(#barGradAlt)"/>
+      <rect class="bar4" x="270" y="230" width="30" height="70" rx="4" fill="url(#barGrad)"/>
+    </g>
+    <line x1="60" y1="300" x2="410" y2="300" stroke="#2A3554" stroke-width="1.5"/>
+
+    <text x="330" y="270" font-family="Consolas, Menlo, monospace" font-size="30" fill="#F4F1E9" font-weight="700">↑</text>
+    <text x="325" y="290" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#8B93A7">growth</text>
+  </g>
+
+  <!-- pulsing focus ring around trend peak -->
+  <circle id="pulseRing" cx="400" cy="90" r="10" fill="none" stroke="#F6E2A6" stroke-width="1.5" opacity="0.5" clip-path="url(#sCardClip)"/>
+
+  <!-- floating badge chips: streak flame + quality star -->
+  <g class="schip" filter="url(#sChipShadow)">
+    <rect x="392" y="26" width="46" height="46" rx="12" fill="url(#gradFlame)"/>
+    <path d="M415 34 C410 42 405 46 405 53 C405 60 410 64 415 64 C420 64 425 60 425 53 C425 48 421 46 420 42 C419 46 417 47 415 47 C412 47 411 44 412 40 C413 37 415 35 415 34 Z" fill="#FFF6E5"/>
+  </g>
+  <g class="schip" filter="url(#sChipShadow)">
+    <rect x="16" y="300" width="44" height="44" rx="12" fill="url(#gradStar)"/>
+    <path d="M38 308 L41.5 316 L50 317 L43.5 322.5 L45.5 331 L38 326.5 L30.5 331 L32.5 322.5 L26 317 L34.5 316 Z" fill="#3B2E05"/>
+  </g>
+</svg>
